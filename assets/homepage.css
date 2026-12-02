@@ -6,8 +6,8 @@ a:focus-visible{outline:2px solid #1772d0;outline-offset:3px}
 .centered-bio{display:flex;flex-direction:column;padding-top:28px}
 .centered-bio .bio-photo{width:100%;padding:0 20px;text-align:center}
 .centered-bio .profile-portrait{display:block;position:relative;overflow:hidden;border-radius:50%;width:190px;height:190px;margin:0 auto}
-/* Display the photo itself, excluding the supplied image's top and bottom bars. */
-.centered-bio .bio-photo img{display:block;position:absolute;left:-12.5%;top:-35.5%;width:125%;height:auto;max-width:none;margin:0;border-radius:0}
+/* The square source image stays intact inside the circular avatar frame. */
+.centered-bio .bio-photo img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
 .centered-bio .bio-text{width:100%;padding:0 20px}
 .centered-bio .name{margin:18px 0 20px;padding:0;font-size:32px}
 .chinese-name{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:22px;color:#555;font-weight:400;margin-left:8px}
