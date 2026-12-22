@@ -12,7 +12,18 @@ a:focus-visible{outline:2px solid #1772d0;outline-offset:3px}
 .centered-bio .name{margin:18px 0 20px;padding:0;font-size:32px}
 .chinese-name{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:22px;color:#555;font-weight:400;margin-left:8px}
 .bio-text p{margin:12px 0}
-.bio-links{margin-top:18px!important;margin-bottom:10px!important}
+#contact{display:flex;justify-content:center;align-items:center;gap:0 24px;margin-top:18px;font-style:normal;scroll-margin-top:20px}
+.contact-item{display:inline-flex;align-items:center;gap:7px;position:relative;min-height:28px}
+.contact-item strong{color:#555}
+#wechat-id{-webkit-user-select:all;user-select:all}
+#copy-wechat{margin:0 0 0 -6px;padding:6px;border:0;border-radius:4px;background:transparent;color:#1772d0;cursor:pointer}
+#copy-wechat svg{display:block}
+#copy-wechat:hover{color:#f09228}
+#copy-wechat:focus-visible{outline:2px solid #1772d0}
+#copy-status:not(:empty){position:absolute;bottom:100%;right:0;white-space:nowrap;padding:3px 8px;background:#222;color:#fff;font-size:12px;border-radius:4px}
+@media(max-width:500px){#contact{flex-direction:column}}
+@media print{#copy-wechat,#copy-status{display:none}}
+.bio-text .bio-links{margin:6px 0 10px}
 .bio-links a{white-space:nowrap}
 .bio-links span{padding:0 8px;color:#555}
 .section-header{padding:16px 20px}

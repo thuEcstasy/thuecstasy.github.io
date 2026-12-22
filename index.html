@@ -35,12 +35,28 @@
         <div class="bio-text">
           <h1 class="name">Zhaofeng Sun <span class="chinese-name" lang="zh">孙照峰</span></h1>
           <p>I am an undergraduate in Computer Science at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>. Since June 2026, I have been conducting research with <a href="https://cseweb.ucsd.edu/~haozhang/">Prof. Hao Zhang</a> at <a href="https://haoailab.com/">UC San Diego’s Hao AI Lab</a>, working on efficient language model architectures and parallel decoding.</p><p>Previously, I worked with <a href="https://www.andrew.cmu.edu/user/beidic/">Prof. Beidi Chen</a> at Carnegie Mellon University and <a href="https://www.cs.cornell.edu/~cdesa/">Prof. Christopher De Sa</a> at Cornell University. At Tsinghua, I worked with <a href="https://ml.cs.tsinghua.edu.cn/~jianfei/">Prof. Jianfei Chen</a> and <a href="https://storage.cs.tsinghua.edu.cn/~lu/">Prof. Youyou Lu</a>.</p><p>I work at the intersection of <strong>LLM architectures and ML systems</strong> to make language models more capable under practical compute, latency, and memory constraints.</p>
-          <p class="bio-links" id="contact">
-          <a href="mailto:sun-zf22@mails.tsinghua.edu.cn">Email</a><span aria-hidden="true"> / </span>
-          <a href="/cv/CV-ZhaofengSun.pdf">CV</a><span aria-hidden="true"> / </span>
-          <a href="https://scholar.google.com/citations?user=zKy3mzsAAAAJ&amp;hl=en">Google Scholar</a><span aria-hidden="true"> / </span>
-          <a href="https://github.com/thuEcstasy">GitHub</a>
-        </p>
+          <address id="contact" aria-label="Contact">
+            <span class="contact-item">
+              <strong>Email</strong>
+              <a href="mailto:sun-zf22@mails.tsinghua.edu.cn">sun-zf22@mails.tsinghua.edu.cn</a>
+            </span>
+            <span class="contact-item">
+              <strong>WeChat</strong>
+              <span id="wechat-id">g7k5qpl97</span>
+              <button id="copy-wechat" type="button" aria-label="Copy WeChat ID" title="Copy WeChat ID" hidden>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2"/>
+                  <path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+              <span id="copy-status" role="status"></span>
+            </span>
+          </address>
+          <p class="bio-links">
+            <a href="/cv/CV-ZhaofengSun.pdf">CV</a><span aria-hidden="true"> / </span>
+            <a href="https://scholar.google.com/citations?user=zKy3mzsAAAAJ&amp;hl=en">Google Scholar</a><span aria-hidden="true"> / </span>
+            <a href="https://github.com/thuEcstasy">GitHub</a>
+          </p>
         </div>
       </header>
 
@@ -167,5 +183,25 @@
         Website template from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>, following <a href="https://snyhlx.github.io/">Lanxiang Hu’s adaptation</a>.</p>
       </footer>
     </main>
+    <script>
+      if (navigator.clipboard?.writeText) {
+        const button = document.getElementById('copy-wechat');
+        const wechat = document.getElementById('wechat-id');
+        const feedback = document.getElementById('copy-status');
+        let reset;
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(wechat.textContent);
+            feedback.textContent = 'Copied!';
+          } catch {
+            window.getSelection()?.selectAllChildren(wechat);
+            feedback.textContent = 'Copy the selected ID';
+          }
+          clearTimeout(reset);
+          reset = setTimeout(() => { feedback.textContent = ''; }, 2400);
+        });
+      }
+    </script>
   </body>
 </html>
